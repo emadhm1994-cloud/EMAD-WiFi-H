@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>EMAD-WIFI | صيانة الشبكة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* الخط والصفحة الأساسية */
+body {
+    font-family: "Tahoma", "Arial", "Verdana", sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    margin: 0;
+    padding: 40px 20px;
+    line-height: 1.5;
+}
+
+/* الحاوية المركزية */
+.container {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 30px 25px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+}
+
+/* العنوان */
+h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    color: #00ffcc;
+}
+
+/* الفقرات */
+p {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+/* العد التنازلي */
+#countdown {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 20px 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0,255,204,0.2);
+    border: 1px solid rgba(0,255,204,0.5);
+}
+
+/* الساعة */
+#clock {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+/* شريط التحميل */
+.progress {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+    height: 14px;
+}
+.bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#00ffcc,#00bcd4);
+    animation: loading 14s infinite;
+}
+@keyframes loading {
+    0% {width: 0%;}
+    50% {width: 100%;}
+    100% {width: 0%;}
+}
+
+/* الفوتر */
+footer {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>نرحب بكم في شبكة EMAD-WIFI</h1>
+    <p>⚙️ يتم حاليًا تنفيذ أعمال صيانة على الإنترنت</p>
+
+    <div id="countdown">⏳ سيتم إعادة الاتصال خلال 10:00 دقيقة</div>
+
+    <p>سيتم إعادة تأهيل الشبكة قريبًا</p>
+
+    <div id="clock"></div>
+
+    <div class="progress">
+        <div class="bar"></div>
+    </div>
+
+    <footer>
+        شكرًا لتفهمكم 💙<br>
+        إدارة شبكة EMAD-WIFI<br>
+        📞 رقم الهاتف: 0599521464
+    </footer>
+</div>
+
+<script>
+// الساعة والتاريخ
+function updateClock(){
+    const now = new Date();
+    const time = now.toLocaleTimeString('ar-EG');
+    const date = now.toLocaleDateString('ar-EG');
+    document.getElementById('clock').innerHTML = `🕒 ${time} | 📅 ${date}`;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// العد التنازلي 10 دقائق
+let totalTime = 10 * 60;
+const countdownEl = document.getElementById('countdown');
+function updateCountdown(){
+    let minutes = Math.floor(totalTime / 60);
+    let seconds = totalTime % 60;
+    countdownEl.innerHTML = `⏳ سيتم إعادة الاتصال خلال ${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')} دقيقة`;
+    if(totalTime>0){ totalTime--; }
+    else { countdownEl.innerHTML = "✅ يمكن الآن إعادة الاتصال"; }
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
